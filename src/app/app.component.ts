@@ -1,12 +1,24 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+
+import { DUMMY_USERS } from './dummy-users';
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone:false,
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css'],
 })
 export class AppComponent {
+  users = DUMMY_USERS;
+  tasksAdded = false;
+  name?: string;
+  selectedUserId = '';
+  onSelectedClicked(id: string) {
+    console.log('Selected user with id ' + id);
+    this.selectedUserId = id;
+    this.name = this.users.filter((i) => i.id == id)[0].name;
+  }
+
   title = 'first-angular-app';
 }
